@@ -17,7 +17,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.cytoscape</groupId>
 	<artifactId>keggscape</artifactId>
-	<version>0.9.2</version>
+	<version>0.9.3</version>
 	<name>KEGGscape</name>
 
 	<packaging>bundle</packaging>
@@ -229,16 +229,19 @@
 			<version>2.12.3</version>
 		</dependency>
 
-		<!-- JAXB dependencies for Java 11+ -->
+		<!-- JAXB for Java 11+. Cytoscape provides it at run time; embedding a
+		     second copy breaks KGML import with a ClassCastException. -->
 		<dependency>
 			<groupId>javax.xml.bind</groupId>
 			<artifactId>jaxb-api</artifactId>
 			<version>2.3.1</version>
+			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>org.glassfish.jaxb</groupId>
 			<artifactId>jaxb-runtime</artifactId>
 			<version>2.3.1</version>
+			<scope>provided</scope>
 		</dependency>
 
 		<!-- osgi jax-rs bundles -->
