@@ -2,6 +2,10 @@ package org.cytoscape.keggscape.internal.read.kgml;
 
 public class KeggConstants {
 
+	// Must be https: KEGG redirects http to https, and Java does not follow
+	// redirects from one protocol to another.
+	public static final String KEGG_REST_API = "https://rest.kegg.jp/get/";
+
 	public static final String KEGG_PATHWAY_ID = "KEGG_PATHWAY_ID";
 	public static final String KEGG_PATHWAY_IMAGE = "KEGG_PATHWAY_IMAGE";
 	public static final String KEGG_PATHWAY_LINK = "KEGG_PATHWAY_LINK";

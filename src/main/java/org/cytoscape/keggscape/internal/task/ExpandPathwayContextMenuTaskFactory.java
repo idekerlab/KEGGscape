@@ -17,7 +17,6 @@ import org.cytoscape.work.TaskIterator;
 
 public class ExpandPathwayContextMenuTaskFactory extends AbstractNodeViewTaskFactory {
 
-	private static final String KEGG_REST_API = "http://rest.kegg.jp/get/";
 	private static final String KEGG_FILE_TYPE = "kgml";
 	
 	private final LoadNetworkURLTaskFactory loadNetworkURLTaskFactory;
@@ -46,7 +45,7 @@ public class ExpandPathwayContextMenuTaskFactory extends AbstractNodeViewTaskFac
 		else {
 			// Create url
 			String id = mapID.split(":")[1];
-			String urlString = KEGG_REST_API + id + "/" + KEGG_FILE_TYPE;
+			String urlString = KeggConstants.KEGG_REST_API + id + "/" + KEGG_FILE_TYPE;
 			URL resourceURL;
 			try {
 				resourceURL = new URL(urlString);
