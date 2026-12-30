@@ -25,12 +25,13 @@ import org.mockito.ArgumentCaptor;
 
 /**
  * KEGG redirects http to https, which Java does not follow, so pathways must be
- * requested over https.
+ * requested over https. The URL must also end in a KGML file extension, or
+ * Cytoscape opens it with its table importer instead of KEGGscape.
  */
 public class ExpandPathwayUrlTest {
 
 	@Test
-	public void testExpandRequestsHttps() throws Exception {
+	public void testExpandUrl() throws Exception {
 		final CyNetworkView view = new NetworkViewTestSupport().getNetworkView();
 		final CyNetwork network = view.getModel();
 		network.getDefaultNodeTable().createListColumn(KeggConstants.KEGG_ID, String.class, false);
@@ -49,6 +50,6 @@ public class ExpandPathwayUrlTest {
 
 		final ArgumentCaptor<URL> url = ArgumentCaptor.forClass(URL.class);
 		verify(loader).loadCyNetworks(url.capture());
-		assertEquals("https://rest.kegg.jp/get/eco00260/kgml", url.getValue().toString());
+		assertEquals("https://rest.kegg.jp/get/eco00260/kgml#eco00260.kgml", url.getValue().toString());
 	}
 }

@@ -45,7 +45,11 @@ public class ExpandPathwayContextMenuTaskFactory extends AbstractNodeViewTaskFac
 		else {
 			// Create url
 			String id = mapID.split(":")[1];
-			String urlString = KeggConstants.KEGG_REST_API + id + "/" + KEGG_FILE_TYPE;
+			// Cytoscape picks the reader by file extension, and gives URLs without
+			// one to its table importer. The fragment adds an extension; it is not
+			// sent to KEGG.
+			String urlString = KeggConstants.KEGG_REST_API + id + "/" + KEGG_FILE_TYPE
+					+ "#" + id + "." + KEGG_FILE_TYPE;
 			URL resourceURL;
 			try {
 				resourceURL = new URL(urlString);
