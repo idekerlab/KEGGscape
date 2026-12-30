@@ -21,6 +21,7 @@ import org.cytoscape.work.TaskMonitor;
 import org.cytoscape.model.CyNetwork;
 import org.cytoscape.work.AbstractTask;
 
+import org.cytoscape.keggscape.internal.read.kgml.KeggConstants;
 import org.cytoscape.keggscape.internal.read.kgml.KeggscapeNetworkReader;
 
 public class ImportKGMLTask extends AbstractTask {
@@ -67,7 +68,7 @@ public class ImportKGMLTask extends AbstractTask {
       taskMonitor.setProgress(-1.0);
 
       try {
-        final URL foo = new URL("http://rest.kegg.jp/get/" + pathwayID + "/kgml");
+        final URL foo = new URL(KeggConstants.KEGG_REST_API + pathwayID + "/kgml");
         final URLConnection yc = foo.openConnection();
         final CyNetworkReader reader = new KeggscapeNetworkReader("foobar", yc.getInputStream(),
             cyNetworkViewFactory, cyNetworkFactory,	cyNetworkManager, cyRootNetworkManager,
