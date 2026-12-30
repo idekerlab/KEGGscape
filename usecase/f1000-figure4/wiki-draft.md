@@ -3,13 +3,17 @@
 2. Preprocessing the microarray data in ecoliLeucine package
 3. How to integrate Pathway and T-test result in Cytoscape
 
-Updated in December 2026 and tested with Cytoscape 3.10.5, KEGGscape 0.9.2 and R 4.6.2. To run everything from scripts instead of the GUI, see [usecase/f1000-figure4](https://github.com/idekerlab/KEGGscape/tree/master/usecase/f1000-figure4).
+Updated in December 2026. The code was tested with Cytoscape 3.10.5, KEGGscape 0.9.4 and R 4.6.2. To run everything from scripts instead of the GUI, see [usecase/f1000-figure4](https://github.com/idekerlab/KEGGscape/tree/master/usecase/f1000-figure4).
 
 # Importing KEGG pathway and Exporting KEGG node table
 - Import a pathway(eco00260), please refer https://github.com/idekerlab/KEGGscape/wiki/How-to-import-KGML-with-KEGGscape
   * We recommend you use KEGG API to download kgml quickly. Please use **https**.
 ```
 curl -o eco00260.xml https://rest.kegg.jp/get/eco00260/kgml
+```
+  * With [KEGGscape 0.9.4](https://github.com/idekerlab/KEGGscape/releases/tag/v0.9.4) or later, you can also import the pathway directly while Cytoscape is running. This does not work in 0.9.2, because KEGG now redirects http to https.
+```
+curl http://localhost:1234/keggscape/v1/eco00260
 ```
 - Select the node table and export it (**File --> Export --> Table to File...**) as **keggnode.csv**.
 
