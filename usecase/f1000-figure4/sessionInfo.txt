@@ -1,0 +1,36 @@
+R version 4.6.2 (2026-10-29)
+Platform: aarch64-apple-darwin23
+Running under: macOS Golden Gate 27.3.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] C
+
+time zone: Asia/Tokyo
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] genefilter_1.94.0   ecoliLeucine_1.52.0 ecolicdf_2.18.0    
+[4] affy_1.90.0         Biobase_2.72.0      BiocGenerics_0.58.1
+[7] generics_0.1.4     
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-8          bit_4.6.0             preprocessCore_1.74.0
+ [4] compiler_4.6.2        BiocManager_1.30.28   crayon_1.5.3         
+ [7] blob_1.3.0            Biostrings_2.80.2     splines_4.6.2        
+[10] IRanges_2.46.0        Seqinfo_1.2.0         png_0.1-9            
+[13] fastmap_1.2.0         lattice_0.23-1        R6_2.6.1             
+[16] XVector_0.52.0        XML_3.99-0.25         MatrixGenerics_1.24.0
+[19] AnnotationDbi_1.74.0  DBI_1.4.0             affyio_1.82.0        
+[22] rlang_1.3.0           KEGGREST_1.52.2       cachem_1.1.0         
+[25] bit64_4.8.6           otel_0.3.0            annotate_1.90.0      
+[28] RSQLite_3.54.1        memoise_2.0.1         cli_3.6.6            
+[31] grid_4.6.2            xtable_1.8-8          S4Vectors_0.50.3     
+[34] vctrs_0.7.4           survival_3.8-13       stats4_4.6.2         
+[37] httr_1.4.9            matrixStats_1.6.0     tools_4.6.2          
