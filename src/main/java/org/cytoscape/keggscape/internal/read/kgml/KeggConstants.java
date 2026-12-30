@@ -35,32 +35,4 @@ public class KeggConstants {
 	public static final String KEGG_REACTION_GENE = "KEGG_REACTION_GENE";
 	
 	public static final String KEGG_LINK = "KEGG_LINK";
-	
-	protected static final String[] lightBlueMap = { "Other types of O-glycan biosynthesis",
-			"Lipopolysaccharide biosynthesis",
-			"Glycosaminoglycan biosynthesis - chondroitin sulfate / dermatan sulfate",
-			"Glycosphingolipid biosynthesis - ganglio series", "Glycosphingolipid biosynthesis - globo series",
-			"Glycosphingolipid biosynthesis - lacto and neolacto series",
-			"Glycosylphosphatidylinositol(GPI)-anchor biosynthesis", "Glycosaminoglycan degradation",
-			"Various types of N-glycan biosynthesis", "Glycosaminoglycan biosynthesis - keratan sulfate",
-			"Mucin type O-Glycan biosynthesis", "N-Glycan biosynthesis",
-			"Glycosaminoglycan biosynthesis - heparan sulfate / heparin", "Other glycan degradation" };
-	protected static final String[] lightBrownMap = { "Aminobenzoate degradation", "Atrazine degradation",
-			"Benzoate degradation", "Bisphenol degradation", "Caprolactam degradation",
-			"Chlorocyclohexane and chlorobenzene degradation", "DDT degradation", "Dioxin degradation",
-			"Drug metabolism - cytochrome P450", "Drug metabolism - other enzymes", "Ethylbenzene degradation",
-			"Fluorobenzoate degradation", "Metabolism of xenobiotics by cytochrome P450", "Naphthalene degradation",
-			"Polycyclic aromatic hydrocarbon degradation", "Steroid degradation", "Styrene degradation",
-			"Toluene degradation", "Xylene degradation" };
-	protected static final String[] blueMap = { "Amino sugar and nucleotide sugar metabolism",
-			"Ascorbate and aldarate metabolism", "Pentose and glucuronate interconversions",
-			"Glycolysis / Gluconeogenesis", "Inositol phosphate metabolism", "Propanoate metabolism",
-			"Pyruvate metabolism", "Glyoxylate and dicarboxylate metabolism", "Citrate cycle (TCA cycle)",
-			"Galactose metabolism", "C5-Branched dibasic acid metabolism", "Starch and sucrose metabolism",
-			"Pentose phosphate pathway", "Fructose and mannose metabolism" };
-	protected static final String[] pinkMap = { "Vitamin B6 metabolism", "One carbon pool by folate",
-			"Riboflavin metabolism", "Thiamine metabolism", "Folate biosynthesis",
-			"Nicotinate and nicotinamide metabolism", "Porphyrin and chlorophyll metabolism", "Biotin metabolism",
-			"Ubiquinone and other terpenoid-quinone biosynthesis", "Pantothenate and CoA biosynthesis" };
-
 }
