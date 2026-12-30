@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -52,6 +51,10 @@ public class KGMLMapper {
 	private static final String DEF_FILL_COLOR = "#FFFFFF";
 
 	private static final String EMPTY_COLOR_TAG = "none";
+
+	// Colors for pathway names in global maps, for which KGML has "none".
+	private static final String GLOBAL_MAP_LABEL_COLOR = "#333333";
+	private static final String GLOBAL_MAP_FILL_COLOR = "#8FD1E0";
 
 	// For building groups
 	private final CyGroupFactory groupFactory;
@@ -426,25 +429,32 @@ public class KGMLMapper {
 		final List<Entry> entries = pathway.getEntry();
 
 		for (final Entry entry : entries) {
-			if (entry.getType().equals("compound")) {
+			final String type = entry.getType();
+			if (type.equals(KEGGTags.COMPOUND.getTag()) || type.equals(KEGGTags.MAP.getTag())) {
 				final CyNode cyNode = network.addNode();
 				final CyRow row = network.getRow(cyNode);
 				basicNodeMapping(row, entry);
 
 				final Graphics graphics = entry.getGraphics().get(0);
-				if (entry.getType().equals(KEGGTags.MAP.getTag())) {
-					updateGlobalMaps(row, entry, graphics);
-				} else {
-					mapGlobalMapColor(row, entry, graphics);
+				if (type.equals(KEGGTags.MAP.getTag())) {
+					row.set(KeggConstants.KEGG_NODE_LABEL_COLOR, GLOBAL_MAP_LABEL_COLOR);
+					row.set(KeggConstants.KEGG_NODE_FILL_COLOR, GLOBAL_MAP_FILL_COLOR);
+					// The default is the name up to its first comma.
+					row.set(KeggConstants.KEGG_NODE_LABEL_LIST_FIRST, graphics.getName());
 				}
+				mapGlobalMapColor(row, entry, graphics);
 
-				if (entry.getType().equals(KEGGTags.COMPOUND.getTag())) {
+				if (type.equals(KEGGTags.COMPOUND.getTag())) {
 					row.set(KeggConstants.KEGG_NODE_LABEL_LIST_FIRST,
 							CPD2NAME.get(row.get(KeggConstants.KEGG_ID, List.class).get(0)));
 				}
 				nodeMap.put(entry.getId(), cyNode);
-			} else if (entry.getType().equals("gene")) {
-				globalEdgeNames.put(entry.getId(), entry.getName());
+			} else {
+				// The other entries are lines. A reaction has the same ID as its line.
+				if (type.equals(KEGGTags.GENE.getTag())) {
+					globalEdgeNames.put(entry.getId(), entry.getName());
+				}
+				mapGlobalLineColor(entry);
 			}
 		}
 		//System.out.println(reactionColors);
@@ -462,23 +472,19 @@ public class KGMLMapper {
 		}
 	}
 
-	// TODO: is special handling necessary?
-	private final void updateGlobalMaps(final CyRow row, final Entry entry, final Graphics graphics) {
-		if (Arrays.asList(KeggConstants.lightBlueMap).contains(graphics.getName())) {
-			row.set(KeggConstants.KEGG_NODE_LABEL_COLOR, "#99CCFF");
-			row.set(KeggConstants.KEGG_NODE_FILL_COLOR, "#FFFFFF");
-		} else if (Arrays.asList(KeggConstants.lightBrownMap).contains(graphics.getName())) {
-			row.set(KeggConstants.KEGG_NODE_LABEL_COLOR, "#DA8E82");
-			row.set(KeggConstants.KEGG_NODE_FILL_COLOR, "#FFFFFF");
-		} else if (Arrays.asList(KeggConstants.blueMap).contains(graphics.getName())) {
-			row.set(KeggConstants.KEGG_NODE_LABEL_COLOR, "#8080F7");
-			row.set(KeggConstants.KEGG_NODE_FILL_COLOR, "#FFFFFF");
-		} else if (Arrays.asList(KeggConstants.blueMap).contains(graphics.getName())) {
-			row.set(KeggConstants.KEGG_NODE_LABEL_COLOR, "#FFB3CC");
-			row.set(KeggConstants.KEGG_NODE_FILL_COLOR, "#FFFFFF");
-		} else {
-			// Regular map
-			mapGlobalMapColor(row, entry, graphics);
+	private final void mapGlobalLineColor(final Entry entry) {
+		final List<Graphics> graphicsList = entry.getGraphics();
+		if (graphicsList == null || graphicsList.isEmpty()) {
+			return;
+		}
+		final Graphics graphics = graphicsList.get(0);
+		final String color = graphics.getFgcolor();
+		if (color != null && color.equals(EMPTY_COLOR_TAG) == false) {
+			reactionColors.put(entry.getId(), color);
+		}
+		final String background = graphics.getBgcolor();
+		if (background != null && background.equals(EMPTY_COLOR_TAG) == false) {
+			reactionBgColors.put(entry.getId(), background);
 		}
 	}
 
