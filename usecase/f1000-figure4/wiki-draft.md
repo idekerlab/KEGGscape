@@ -3,7 +3,7 @@
 2. Preprocessing the microarray data in ecoliLeucine package
 3. How to integrate Pathway and T-test result in Cytoscape
 
-Updated in December 2026 and tested with Cytoscape 3.10.5, KEGGscape 0.9.2, R 4.6.2 and Python 3. To run everything from scripts instead of the GUI, see [usecase/f1000-figure4](https://github.com/idekerlab/KEGGscape/tree/master/usecase/f1000-figure4).
+Updated in December 2026 and tested with Cytoscape 3.10.5, KEGGscape 0.9.2 and R 4.6.2. To run everything from scripts instead of the GUI, see [usecase/f1000-figure4](https://github.com/idekerlab/KEGGscape/tree/master/usecase/f1000-figure4).
 
 # Importing KEGG pathway and Exporting KEGG node table
 - Import a pathway(eco00260), please refer https://github.com/idekerlab/KEGGscape/wiki/How-to-import-KGML-with-KEGGscape
@@ -30,33 +30,26 @@ filtered = r[r$p.value < 0.05,]
 write.csv(filtered, file="ttest.csv")
 ```
 
-## Preprocessing T-test matrix with Python
+## Preprocessing T-test matrix with R
 Here we append a column for merging KEGG pathway and T-test matrix.
-To append a column please run following Python script in the folder that has **ttest.csv** and **keggnode.csv**.
-This Python script generates a table named **ttest4pathway.csv**.
+To append a column please run following R commands in the folder that has **ttest.csv** and **keggnode.csv**.
+These commands generate a table named **ttest4pathway.csv**.
 
-```python
-import csv
-import re
+```R
+ttest = read.csv("ttest.csv")
+names(ttest)[1] = "probe"
+kegg = read.csv("keggnode.csv")
 
-bnumber_re = re.compile("b[0-9]{4}")
+# Keep the probes that have a b-number, such as b2913 in serA_b2913_st
+ttest = ttest[grepl("b[0-9]{4}", ttest$probe),]
+bnumber = regmatches(ttest$probe, regexpr("b[0-9]{4}", ttest$probe))
 
-# b-number -> labels of the pathway nodes that contain the gene
-labels = {}
-with open("keggnode.csv", newline="") as kegg:
-    for node in csv.DictReader(kegg):
-        for bnumber in bnumber_re.findall(node["KEGG_ID"]):
-            labels.setdefault(bnumber, set()).add(node["KEGG_NODE_LABEL"])
-
-with open("ttest.csv", newline="") as ttest, open("ttest4pathway.csv", "w", newline="") as out:
-    reader = csv.reader(ttest)
-    writer = csv.writer(out)
-    writer.writerow(["probe"] + next(reader)[1:] + ["KEGG_NODE_LABEL"])
-    for row in reader:
-        match = bnumber_re.search(row[0])
-        if match:
-            for label in sorted(labels.get(match.group(), [])):
-                writer.writerow(row + [label])
+# For each probe, find the labels of the pathway nodes that contain the gene
+rows = lapply(seq_along(bnumber), function(i) {
+  label = sort(unique(kegg$KEGG_NODE_LABEL[grepl(bnumber[i], kegg$KEGG_ID)]))
+  if (length(label) > 0) data.frame(ttest[i,], KEGG_NODE_LABEL = label)
+})
+write.csv(do.call(rbind, rows), file="ttest4pathway.csv", row.names=FALSE)
 ```
 
 The table should have seven rows: asd, gcvP, kbl, serA, serC, tdh and tdcB...
