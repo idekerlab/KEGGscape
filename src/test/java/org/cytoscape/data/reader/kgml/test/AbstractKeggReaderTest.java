@@ -3,6 +3,7 @@ package org.cytoscape.data.reader.kgml.test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -20,6 +21,7 @@ import org.cytoscape.view.model.CyNetworkView;
 import org.cytoscape.view.model.CyNetworkViewFactory;
 import org.cytoscape.view.model.CyNetworkViewManager;
 import org.cytoscape.view.vizmap.VisualMappingManager;
+import org.cytoscape.view.vizmap.VisualStyle;
 import org.cytoscape.work.TaskMonitor;
 import org.junit.After;
 import org.junit.Before;
@@ -45,6 +47,10 @@ public abstract class AbstractKeggReaderTest {
 		this.tm = mock(TaskMonitor.class);
 		this.vmm = mock(VisualMappingManager.class);
 		this.builder = mock(KGMLVisualStyleBuilder.class);
+		final VisualStyle style = mock(VisualStyle.class);
+		when(style.getTitle()).thenReturn(KGMLVisualStyleBuilder.DEF_VS_NAME);
+		when(builder.getVisualStyle()).thenReturn(style);
+		when(builder.getGlobalVisualStyle()).thenReturn(style);
 		this.groupFactory = mock(CyGroupFactory.class);
 	}
 
