@@ -10,7 +10,7 @@ Updated version of the wiki page
 Start Cytoscape with KEGGscape installed, then from this folder:
 
 ```bash
-Rscript -e 'install.packages("BiocManager"); BiocManager::install(c("genefilter", "ecoliLeucine", "ecolicdf"))'
+Rscript -e 'install.packages("BiocManager"); BiocManager::install(c("genefilter", "ecoliLeucine", "ecolicdf", "RCy3", "png", "ragg"))'
 ```
 
 ```bash
@@ -18,18 +18,19 @@ Rscript 01_ttest.R
 ```
 
 ```bash
-uv run 02_figure4.py
+Rscript 02_figure4.R
 ```
 
-Tested on macOS (arm64) with Cytoscape 3.10.5, KEGGscape 0.9.2 and R 4.6.2; R package versions are in `sessionInfo.txt`.
+Tested on macOS (arm64) with Cytoscape 3.10.5, KEGGscape 0.9.2, R 4.6.2 and RCy3 2.32.0. Package versions for the t-test step are in `sessionInfo.txt`.
 
 ## Changes from the wiki
 
 - `biocLite()` is retired; `BiocManager::install()` replaces it.
 - The join picks node-table columns by name. The wiki script uses positions, which no longer match.
 - The KGML is downloaded over https and loaded from file. KEGGscape 0.9.2's REST import requests `http://rest.kegg.jp`, which now redirects to https, and imports nothing.
-- Merge, style, edge bundling and export are scripted instead of done in the GUI.
+- Merge, style, edge bundling and export are scripted with [RCy3](https://bioconductor.org/packages/RCy3) instead of done in the GUI.
 - The export leaves room for labels, which Cytoscape's "fit" ignores.
+- KEGGscape makes two views per network, so Cytoscape can style one and export the other. The script replaces them with one.
 - The colour key is drawn by the script, not by Cytoscape.
 - KEGG's title box is hidden, because its label is cut to "TITLE:Glycine" and the original figure has none.
 - Gene borders are `#A9D9A0`, slightly darker than the wiki's `#BFFFBF`, so they show on white.
