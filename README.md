@@ -19,6 +19,14 @@ If you use **KEGGscape** in your research, please cite:
 
 That's all. Now you should see ![](./docs/images/ecoliTCA.png)
 
+## How it works
+
+KEGGscape reads a KGML file, converts it into a Cytoscape network with node and edge tables, and applies a KEGG visual style. Standard maps and global maps (01100 and 01110) are handled differently, as shown below.
+
+<a href="./docs/images/KEGGscape_processing_flow.png"><img src="./docs/images/KEGGscape_processing_flow.png" alt="KEGGscape processing flow: a local KGML file or a KEGG pathway ID is parsed, mapped to Cytoscape tables, converted as a standard or global map, and displayed as a styled network" width="720"></a>
+
+Also available as [SVG](./docs/images/KEGGscape_processing_flow.svg) and [PDF](./docs/images/KEGGscape_processing_flow.pdf).
+
 ## Build from source
 
 To build the KEGGscape app from this repository:
